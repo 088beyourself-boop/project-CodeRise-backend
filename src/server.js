@@ -18,19 +18,33 @@ import {
 } from './routes/index.js';
 
 const PORT = Number(process.env.PORT) || 3000;
-const FRONTEND_DOMAIN = process.env.FRONTEND_DOMAIN;
+const FRONTEND_DOMAINS = (process.env.FRONTEND_DOMAIN ?? '')
+  .split(',')
+  .map((domain) => domain.trim())
+  .filter(Boolean);
 
 const app = express();
 
 app.use(helmet());
 app.use(
   cors({
-    origin: FRONTEND_DOMAIN,
+    origin(origin, callback) {
+      if (!origin || FRONTEND_DOMAINS.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error('Origin is not allowed by CORS'));
+    },
     credentials: true,
   }),
 );
 app.use(express.json());
 app.use(cookieParser());
+
+app.get('/health', (_request, response) => {
+  response.status(200).json({ status: 'ok' });
+});
 
 app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);
@@ -44,7 +58,7 @@ app.use(errorHandler);
 const startServer = async () => {
   await connectToMongoDB();
 
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server is running on port ${PORT}`);
   });
 };

@@ -11,6 +11,9 @@
   "author": "",
   "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0 <25.0.0"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "celebrate": "^16.0.0",
