@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: coderise-backend
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URL
+        sync: false
+      - key: FRONTEND_DOMAIN
+        sync: false
