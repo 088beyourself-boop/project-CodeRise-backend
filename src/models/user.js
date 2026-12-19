@@ -1,5 +1,27 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from "mongoose";
 
-const userSchema = new Schema({});
+const userSchema = new Schema(
+  {
+    name: { type: String, trim: true, required: true },
+    email: {
+      type: String,
+      unique: true,
+      trim: true,
+      lowercase: true,
+      required: true,
+    },
+    password: { type: String, required: true },
+  },
+  {
+    timestamps: true,
+    versionKey: false,
+  },
+);
 
-export const User = model('User', userSchema, 'users');
+userSchema.methods.toJSON = function () {
+  const obj = this.toObject();
+  delete obj.password;
+  return obj;
+};
+
+export const User = model("User", userSchema, "users");
