@@ -1,6 +1,6 @@
 import createHttpError from 'http-errors';
+import { isObjectIdOrHexString } from 'mongoose';
 import { Session, User } from '../models/index.js';
-import mongoose from 'mongoose';
 
 export const authenticate = async (req, res, next) => {
   const { sessionId, accessToken } = req.cookies;
@@ -9,8 +9,8 @@ export const authenticate = async (req, res, next) => {
     throw createHttpError(401, 'Missing session credentials');
   }
 
-  if (!mongoose.isValidObjectId(sessionId)) {
-    throw createHttpError(401, 'Session not found');
+  if (!isObjectIdOrHexString(sessionId) || typeof accessToken !== 'string') {
+    throw createHttpError(401, 'Invalid session credentials');
   }
 
   const session = await Session.findOne({
