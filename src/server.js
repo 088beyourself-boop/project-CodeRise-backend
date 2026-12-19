@@ -5,11 +5,7 @@ import cookieParser from 'cookie-parser';
 import { errors } from 'celebrate';
 
 import { connectToMongoDB } from './db/connectToMongoDB.js';
-import {
-  errorHandler,
-  logger,
-  notFoundHandler,
-} from './middlewares/index.js';
+import { errorHandler, logger, notFoundHandler } from './middlewares/index.js';
 import {
   articlesRouter,
   authRouter,
