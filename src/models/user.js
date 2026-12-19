@@ -5,7 +5,6 @@ const userSchema = new Schema(
     name: { type: String, trim: true, required: true },
     email: {
       type: String,
-      unique: true,
       trim: true,
       lowercase: true,
       required: true,
@@ -15,6 +14,16 @@ const userSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
+  },
+);
+
+userSchema.index(
+  { email: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      email: { $type: "string" },
+    },
   },
 );
 

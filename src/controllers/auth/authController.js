@@ -14,11 +14,21 @@ export const registerUser = async (req, res) => {
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  const newUser = await User.create({
-    name,
-    email,
-    password: hashedPassword,
-  });
+  let newUser;
+
+  try {
+    newUser = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      throw createHttpError(409, "Email in use");
+    }
+
+    throw error;
+  }
 
   const newSession = await createSession(newUser._id);
 
