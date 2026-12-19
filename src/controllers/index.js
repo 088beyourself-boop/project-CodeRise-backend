@@ -3,3 +3,4 @@ export {
   loginUser,
   refreshUserSession,
 } from "./auth/authController.js";
+export { getCurrentUser } from './users/getCurrentUser.js';
