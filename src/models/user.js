@@ -1,4 +1,4 @@
-import { model, Schema } from "mongoose";
+import { model, Schema } from 'mongoose';
 
 const userSchema = new Schema(
   {
@@ -22,7 +22,7 @@ userSchema.index(
   {
     unique: true,
     partialFilterExpression: {
-      email: { $type: "string" },
+      email: { $type: 'string' },
     },
   },
 );
@@ -33,4 +33,4 @@ userSchema.methods.toJSON = function () {
   return obj;
 };
 
-export const User = model("User", userSchema, "users");
+export const User = model('User', userSchema, 'users');

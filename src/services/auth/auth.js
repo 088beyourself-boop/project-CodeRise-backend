@@ -1,8 +1,8 @@
-import crypto from "crypto";
-import { Session } from "../../models/index.js";
-import { FIFTEEN_MINUTES, ONE_DAY } from "../../constants/index.js";
+import crypto from 'crypto';
+import { Session } from '../../models/index.js';
+import { FIFTEEN_MINUTES, ONE_DAY } from '../../constants/index.js';
 
-const isProduction = process.env.NODE_ENV === "production";
+const isProduction = process.env.NODE_ENV === 'production';
 
 export const createSession = async (userId) => {
   const accessToken = crypto.randomUUID();
@@ -21,20 +21,20 @@ export const setSessionCookies = (res, session) => {
   const cookieOptions = {
     httpOnly: true,
     secure: isProduction,
-    sameSite: isProduction ? "none" : "lax",
+    sameSite: isProduction ? 'none' : 'lax',
   };
 
-  res.cookie("accessToken", session.accessToken, {
+  res.cookie('accessToken', session.accessToken, {
     ...cookieOptions,
     maxAge: FIFTEEN_MINUTES,
   });
 
-  res.cookie("refreshToken", session.refreshToken, {
+  res.cookie('refreshToken', session.refreshToken, {
     ...cookieOptions,
     maxAge: ONE_DAY,
   });
 
-  res.cookie("sessionId", session._id, {
+  res.cookie('sessionId', session._id, {
     ...cookieOptions,
     maxAge: ONE_DAY,
   });

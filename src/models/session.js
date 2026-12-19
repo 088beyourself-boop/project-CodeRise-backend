@@ -1,4 +1,4 @@
-import { model, Schema } from "mongoose";
+import { model, Schema } from 'mongoose';
 
 const sessionSchema = new Schema(
   {
@@ -14,4 +14,4 @@ const sessionSchema = new Schema(
   },
 );
 
-export const Session = model("Session", sessionSchema, "sessions");
+export const Session = model('Session', sessionSchema, 'sessions');
