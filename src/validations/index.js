@@ -1,4 +1,4 @@
-import { Joi, Segments } from "celebrate";
+import { Joi, Segments } from 'celebrate';
 
 export const registerUserSchema = {
   [Segments.BODY]: Joi.object({
@@ -14,3 +14,5 @@ export const loginUserSchema = {
     password: Joi.string().required(),
   }),
 };
+
+export { createArticleSchema } from './articlesValidation.js';
