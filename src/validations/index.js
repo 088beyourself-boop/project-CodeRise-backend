@@ -14,3 +14,10 @@ export const loginUserSchema = {
     password: Joi.string().required(),
   }),
 };
+
+export const getAuthorsSchema = {
+  [Segments.QUERY]: Joi.object({
+    page: Joi.number().integer().min(1).default(1),
+    perPage: Joi.number().integer().min(1).max(100).default(12),
+  }),
+};
