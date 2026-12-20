@@ -2,5 +2,5 @@ export {
   registerUser,
   loginUser,
   refreshUserSession,
-} from "./auth/authController.js";
+} from './auth/authController.js';
 export { getCurrentUser } from './users/getCurrentUser.js';
