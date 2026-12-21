@@ -4,4 +4,5 @@ export {
   clearSessionCookies,
 } from './auth/auth.js';
 export { getAuthors } from './users/getAuthors.js';
+export { getAuthorProfile } from './users/getAuthorProfile.js';
 export { findCategories } from './categories/categoriesService.js';
