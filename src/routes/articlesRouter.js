@@ -1,10 +1,16 @@
 import { Router } from 'express';
 import { celebrate } from 'celebrate';
-import { createArticle } from '../controllers/index.js';
+
+import { getArticles, createArticle } from '../controllers/index.js';
 import { uploadImage, authenticate } from '../middlewares/index.js';
-import { createArticleSchema } from '../validations/index.js';
+import {
+  getArticlesSchema,
+  createArticleSchema,
+} from '../validations/index.js';
 
 export const articlesRouter = Router();
+
+articlesRouter.get('/', celebrate(getArticlesSchema), getArticles);
 
 articlesRouter.post(
   '/',
