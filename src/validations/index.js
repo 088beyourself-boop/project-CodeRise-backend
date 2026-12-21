@@ -31,3 +31,13 @@ export const getArticlesSchema = {
     type: Joi.string().valid('popular'),
   }),
 };
+
+export const getAuthorProfileSchema = {
+  [Segments.PARAMS]: Joi.object({
+    userId: Joi.string().trim().hex().length(24).required(),
+  }),
+  [Segments.QUERY]: Joi.object({
+    page: Joi.number().integer().min(1).default(1),
+    perPage: Joi.number().integer().min(1).max(100).default(12),
+  }),
+};
