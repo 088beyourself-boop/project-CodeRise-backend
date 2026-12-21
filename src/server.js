@@ -2,11 +2,10 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-import logger from 'morgan';
 import { errors } from 'celebrate';
 
 import { connectToMongoDB } from './db/connectToMongoDB.js';
-import { errorHandler, notFoundHandler } from './middlewares/index.js';
+import { errorHandler, logger, notFoundHandler } from './middlewares/index.js';
 import {
   articlesRouter,
   authRouter,
@@ -22,7 +21,7 @@ const FRONTEND_DOMAINS = (process.env.FRONTEND_DOMAIN ?? '')
 
 const app = express();
 
-app.use(logger('combined'));
+app.use(logger);
 app.use(
   cors({
     origin(origin, callback) {
