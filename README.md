@@ -76,7 +76,7 @@ npm run format:check # перевірка Prettier
 | `article`  | рядок | обов'язкове, від 12 до 3000 символів |
 | `category` | рядок | обов'язкове, валідний ObjectId       |
 
-Зображення завантажується в Cloudinary (папка `articles`), у статті зберігається посилання на нього. Автор статті визначається з сесії.
+Зображення завантажується в Cloudinary (папка `articles`), у статті зберігається посилання на нього. Owner статті визначається з сесії.
 
 Успішна відповідь має статус `201` і містить створену статтю:
 
@@ -85,11 +85,11 @@ npm run format:check # перевірка Prettier
   "title": "Заголовок",
   "article": "Текст статті",
   "category": "64a1b2c3d4e5f60718293a4b",
+  "rate": 0,
   "img": "https://res.cloudinary.com/.../articles/example.png",
-  "author": "6b282f1dfff3ce4380d78df8",
-  "_id": "6b282fbbfff3ce4380d78dfa",
-  "createdAt": "2026-12-20T19:42:51.683Z",
-  "updatedAt": "2026-12-20T19:42:51.683Z"
+  "ownerId": "6b282f1dfff3ce4380d78df8",
+  "date": "2026-12-21",
+  "_id": "6b282fbbfff3ce4380d78dfa"
 }
 ```
 

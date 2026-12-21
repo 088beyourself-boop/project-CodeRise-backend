@@ -21,3 +21,6 @@ export const saveFileToCloudinary = (buffer) => {
     stream.end(buffer);
   });
 };
+
+export const deleteFileFromCloudinary = (publicId) =>
+  cloudinary.uploader.destroy(publicId, { resource_type: 'image' });

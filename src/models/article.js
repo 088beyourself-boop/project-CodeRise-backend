@@ -5,11 +5,12 @@ const articleSchema = new Schema(
     title: { type: String, trim: true, required: true },
     article: { type: String, trim: true, required: true },
     category: { type: Schema.Types.ObjectId, ref: 'Category', required: true },
-    img: { type: String },
-    author: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    rate: { type: Number, default: 0 },
+    img: { type: String, required: true },
+    ownerId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    date: { type: String, required: true },
   },
   {
-    timestamps: true,
     versionKey: false,
   },
 );
