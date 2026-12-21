@@ -8,7 +8,7 @@ export const getArticles = async ({ page, perPage, category, type }) => {
 
   const [articles, totalItems] = await Promise.all([
     Article.find(filter)
-      .select('_id title img category ownerId rate date')
+      .select('_id title article img category ownerId rate date')
       .populate('ownerId', 'name')
       .populate('category', 'name')
       .sort(sort)

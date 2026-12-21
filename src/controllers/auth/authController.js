@@ -2,7 +2,11 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 import createHttpError from 'http-errors';
 import { Session, User } from '../../models/index.js';
-import { createSession, setSessionCookies } from '../../services/index.js';
+import {
+  createSession,
+  setSessionCookies,
+  clearSessionCookies,
+} from '../../services/index.js';
 
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
@@ -98,4 +102,16 @@ export const refreshUserSession = async (req, res) => {
   setSessionCookies(res, newSession);
 
   res.status(200).json({ message: 'Session refreshed' });
+};
+
+export const logoutUser = async (req, res) => {
+  const { sessionId } = req.cookies;
+
+  if (sessionId && mongoose.isValidObjectId(sessionId)) {
+    await Session.deleteOne({ _id: sessionId });
+  }
+
+  clearSessionCookies(res);
+
+  res.status(204).send();
 };
