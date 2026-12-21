@@ -8,6 +8,7 @@ export {
 export { getAuthors } from './users/getAuthors.js';
 export { getAuthorProfile } from './users/getAuthorProfile.js';
 export { getCurrentUser } from './users/getCurrentUser.js';
+export { getArticles } from './articles/getArticles.js';
 export { getCategories } from './categories/categoriesController.js';
 
 export { createArticle } from './articles/articlesController.js';
