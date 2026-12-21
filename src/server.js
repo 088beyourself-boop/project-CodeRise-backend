@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-import helmet from 'helmet';
+import logger from 'morgan';
 import { errors } from 'celebrate';
 
 import { connectToMongoDB } from './db/connectToMongoDB.js';
@@ -22,7 +22,7 @@ const FRONTEND_DOMAINS = (process.env.FRONTEND_DOMAIN ?? '')
 
 const app = express();
 
-app.use(helmet());
+app.use(logger);
 app.use(
   cors({
     origin(origin, callback) {

@@ -1,4 +1,5 @@
 import { Joi, Segments } from 'celebrate';
+import { isObjectIdOrHexString } from 'mongoose';
 
 export const registerUserSchema = {
   [Segments.BODY]: Joi.object({
@@ -15,9 +16,46 @@ export const loginUserSchema = {
   }),
 };
 
+export { createArticleSchema } from './articlesValidation.js';
+
 export const getAuthorsSchema = {
   [Segments.QUERY]: Joi.object({
     page: Joi.number().integer().min(1).default(1),
     perPage: Joi.number().integer().min(1).max(100).default(12),
+  }),
+};
+
+export const getArticlesSchema = {
+  [Segments.QUERY]: Joi.object({
+    page: Joi.number().integer().min(1).default(1),
+    perPage: Joi.number().integer().min(1).max(100).default(9),
+    category: Joi.string().hex().length(24),
+    type: Joi.string().valid('popular'),
+  }),
+};
+
+export const getAuthorProfileSchema = {
+  [Segments.PARAMS]: Joi.object({
+    userId: Joi.string().trim().hex().length(24).required(),
+  }),
+  [Segments.QUERY]: Joi.object({
+    page: Joi.number().integer().min(1).default(1),
+    perPage: Joi.number().integer().min(1).max(100).default(12),
+  }),
+};
+
+export const articleIdSchema = {
+  [Segments.PARAMS]: Joi.object({
+    articleId: Joi.string()
+      .custom((value, helpers) => {
+        if (!isObjectIdOrHexString(value)) {
+          return helpers.message({
+            custom: 'Invalid article ID',
+          });
+        }
+
+        return value;
+      })
+      .required(),
   }),
 };
