@@ -22,7 +22,7 @@ const FRONTEND_DOMAINS = (process.env.FRONTEND_DOMAIN ?? '')
 
 const app = express();
 
-app.use(logger);
+app.use(logger('combined'));
 app.use(
   cors({
     origin(origin, callback) {
