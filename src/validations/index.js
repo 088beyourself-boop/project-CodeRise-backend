@@ -17,7 +17,18 @@ export const loginUserSchema = {
 };
 
 export { createArticleSchema } from './articlesValidation.js';
+
 export const getAuthorsSchema = {
+  [Segments.QUERY]: Joi.object({
+    page: Joi.number().integer().min(1).default(1),
+    perPage: Joi.number().integer().min(1).max(100).default(12),
+  }),
+};
+
+export const getAuthorProfileSchema = {
+  [Segments.PARAMS]: Joi.object({
+    userId: Joi.string().trim().hex().length(24).required(),
+  }),
   [Segments.QUERY]: Joi.object({
     page: Joi.number().integer().min(1).default(1),
     perPage: Joi.number().integer().min(1).max(100).default(12),

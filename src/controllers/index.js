@@ -6,7 +6,9 @@ export {
 } from './auth/authController.js';
 
 export { getAuthors } from './users/getAuthors.js';
+export { getAuthorProfile } from './users/getAuthorProfile.js';
 export { getCurrentUser } from './users/getCurrentUser.js';
+export { getCategories } from './categories/categoriesController.js';
 
 export { createArticle } from './articles/articlesController.js';
 export { addSavedArticle } from './users/addSavedArticle.js';

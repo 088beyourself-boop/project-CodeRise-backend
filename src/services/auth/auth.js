@@ -5,10 +5,10 @@ import { FIFTEEN_MINUTES, ONE_DAY } from '../../constants/index.js';
 const isProduction = process.env.NODE_ENV === 'production';
 
 const cookieOptions = {
-    httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? 'none' : 'lax',
-    path: '/',
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? 'none' : 'lax',
+  path: '/',
 };
 
 export const createSession = async (userId) => {
@@ -25,7 +25,6 @@ export const createSession = async (userId) => {
 };
 
 export const setSessionCookies = (res, session) => {
-  
   res.cookie('accessToken', session.accessToken, {
     ...cookieOptions,
     maxAge: FIFTEEN_MINUTES,
