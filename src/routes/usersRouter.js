@@ -6,11 +6,13 @@ import {
   getCurrentUser,
   getMyArticlesController,
   getSavedArticlesController,
+  getAuthorProfile,
 } from '../controllers/index.js';
 import { authenticate } from '../middlewares/index.js';
 import {
   getAuthorsSchema,
   getProfileArticlesSchema,
+  getAuthorProfileSchema,
 } from '../validations/index.js';
 
 export const usersRouter = Router();
@@ -31,3 +33,8 @@ usersRouter.get(
   getSavedArticlesController,
 );
 
+usersRouter.get(
+  '/:userId',
+  celebrate(getAuthorProfileSchema),
+  getAuthorProfile,
+);
