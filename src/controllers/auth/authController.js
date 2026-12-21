@@ -2,7 +2,11 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 import createHttpError from 'http-errors';
 import { Session, User } from '../../models/index.js';
-import { createSession, setSessionCookies } from '../../services/index.js';
+import {
+  createSession,
+  setSessionCookies,
+  clearSessionCookies,
+} from '../../services/index.js';
 
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
@@ -107,9 +111,7 @@ export const logoutUser = async (req, res) => {
     await Session.deleteOne({ _id: sessionId });
   }
 
-  res.clearCookie('sessionId');
-  res.clearCookie('accessToken');
-  res.clearCookie('refreshToken');
+  clearSessionCookies(res);
 
   res.status(204).send();
 };
