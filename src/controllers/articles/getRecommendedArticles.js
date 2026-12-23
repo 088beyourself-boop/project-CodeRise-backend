@@ -27,7 +27,10 @@ export const getRecommendedArticles = async (req, res, next) => {
       filter.category = currentArticle.category;
     }
 
-    let recommended = await Article.find(filter).limit(RECOMMENDED_LIMIT);
+    let recommended = await Article.find(filter)
+      .populate('ownerId', 'name')
+      .populate('category', 'name')
+      .limit(RECOMMENDED_LIMIT);
 
     // Якщо за категорією статей менше ліміту — додано інші популярні/свіжі
     if (recommended.length < RECOMMENDED_LIMIT) {
@@ -38,7 +41,10 @@ export const getRecommendedArticles = async (req, res, next) => {
 
       const extraArticles = await Article.find({
         _id: { $nin: existingIds },
-      }).limit(RECOMMENDED_LIMIT - recommended.length);
+      })
+        .populate('ownerId', 'name')
+        .populate('category', 'name')
+        .limit(RECOMMENDED_LIMIT - recommended.length);
 
       recommended = [...recommended, ...extraArticles];
     }

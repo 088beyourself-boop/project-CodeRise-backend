@@ -11,7 +11,9 @@ export const getArticleById = async (req, res, next) => {
       });
     }
 
-    const article = await Article.findById(articleId);
+    const article = await Article.findById(articleId)
+      .populate('ownerId', 'name')
+      .populate('category', 'name');
 
     if (!article) {
       return res.status(404).json({
