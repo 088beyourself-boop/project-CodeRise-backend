@@ -1,4 +1,9 @@
 import { Router } from 'express';
+import {
+  getArticleById,
+  getRecommendedArticles,
+} from '../controllers/articles/index.js';
+
 import { celebrate } from 'celebrate';
 
 import { getArticles, createArticle } from '../controllers/index.js';
@@ -11,6 +16,8 @@ import {
 export const articlesRouter = Router();
 
 articlesRouter.get('/', celebrate(getArticlesSchema), getArticles);
+articlesRouter.get('/:articleId', getArticleById);
+articlesRouter.get('/:articleId/recommended', getRecommendedArticles);
 
 articlesRouter.post(
   '/',
