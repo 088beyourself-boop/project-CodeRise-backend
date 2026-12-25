@@ -1,4 +1,5 @@
 import { Joi, Segments } from 'celebrate';
+import { isObjectIdOrHexString } from 'mongoose';
 
 export const registerUserSchema = {
   [Segments.BODY]: Joi.object({
@@ -16,6 +17,7 @@ export const loginUserSchema = {
 };
 
 export { createArticleSchema } from './articlesValidation.js';
+
 export const getAuthorsSchema = {
   [Segments.QUERY]: Joi.object({
     page: Joi.number().integer().min(1).default(1),
@@ -45,5 +47,21 @@ export const getAuthorProfileSchema = {
   [Segments.QUERY]: Joi.object({
     page: Joi.number().integer().min(1).default(1),
     perPage: Joi.number().integer().min(1).max(100).default(12),
+  }),
+};
+
+export const articleIdSchema = {
+  [Segments.PARAMS]: Joi.object({
+    articleId: Joi.string()
+      .custom((value, helpers) => {
+        if (!isObjectIdOrHexString(value)) {
+          return helpers.message({
+            custom: 'Invalid article ID',
+          });
+        }
+
+        return value;
+      })
+      .required(),
   }),
 };

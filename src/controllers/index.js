@@ -14,3 +14,5 @@ export { getArticles } from './articles/getArticles.js';
 export { getCategories } from './categories/categoriesController.js';
 
 export { createArticle } from './articles/articlesController.js';
+export { addSavedArticle } from './users/addSavedArticle.js';
+export { removeSavedArticle } from './users/removeSavedArticle.js';
