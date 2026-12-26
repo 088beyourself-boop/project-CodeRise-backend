@@ -35,6 +35,7 @@ usersRouter.get(
   authenticate,
   celebrate(getProfileArticlesSchema),
   getSavedArticlesController,
+);
 usersRouter.post(
   '/saved/:articleId',
   authenticate,
