@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { getCategories } from '../controllers/index.js';
+import { fetchCategoriesController } from '../controllers/index.js';
 
 export const categoriesRouter = Router();
 
-categoriesRouter.get('/', getCategories);
+categoriesRouter.get('/', fetchCategoriesController);

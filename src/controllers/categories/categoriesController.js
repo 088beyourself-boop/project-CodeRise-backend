@@ -1,7 +1,7 @@
-import { findCategories } from '../../services/index.js';
+import { getAllCategoriesFromDb } from '../../services/index.js';
 
-export const getCategories = async (_request, response) => {
-  const categories = await findCategories();
+export const fetchCategoriesController = async (req, res) => {
+  const allCategories = await getAllCategoriesFromDb();
 
-  response.status(200).json(categories);
+  res.status(200).json(allCategories);
 };
