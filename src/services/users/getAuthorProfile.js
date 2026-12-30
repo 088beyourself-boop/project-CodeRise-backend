@@ -10,6 +10,8 @@ export const getAuthorProfile = async ({ userId, page, perPage }) => {
 
   const [articles, totalItems] = await Promise.all([
     Article.find({ ownerId: userId })
+      .populate('ownerId', 'name')
+      .populate('category', 'name')
       .sort({ date: -1, _id: -1 })
       .skip((page - 1) * perPage)
       .limit(perPage)
